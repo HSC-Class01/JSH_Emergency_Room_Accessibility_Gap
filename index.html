@@ -75,7 +75,7 @@ footer a{color:inherit}
   <p>출처:
     <a href="https://www.data.go.kr/data/15000563/openapi.do">국립중앙의료원 전국 응급의료기관 정보 조회 서비스</a>,
     <a href="https://www.data.go.kr/data/15000736/openapi.do">국립중앙의료원 전국 병·의원 찾기 서비스</a>,
-    <a href="https://www.data.go.kr/data/15065413/fileData.do">보건복지부 구급차 현황_시도별</a></p>
+    <a href="https://www.data.go.kr/data/15065413/fileData.do">보건복지부 구급차 현황_시도별</a> (가장 최근 연도 기준)</p>
 </footer>
 <script>
 const POS={인천:[0,0],서울:[0,1],경기:[0,2],강원:[0,3],충남:[1,1],충북:[1,2],경북:[1,3],세종:[2,1],대전:[2,2],대구:[2,3],전북:[3,1],경남:[3,2],울산:[3,3],광주:[4,0],전남:[4,1],부산:[4,2],제주:[5,0]};
@@ -85,6 +85,7 @@ const METRICS={
   amb:{label:'구급차',unit:'대/10만명',hint:'인구 10만 명당 구급차 수 (적을수록 취약)'},
   bed:{label:'응급실 가용병상',unit:'병상/10만명',hint:'조회 시점 인구 10만 명당 가용병상 (적을수록 취약)'}
 };
+const ambTotal=r=>r.ambulance_total??((r.ambulance_general||0)+(r.ambulance_special||0));
 let rows=[],metric='gap',selected=null,nat={};
 const $=id=>document.getElementById(id);
 const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -92,7 +93,7 @@ const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFrac
 function compute(regions){
   rows=regions.map(r=>({...r,
     er:r.er_count/r.population*1e5,
-    amb:(r.ambulance_general+r.ambulance_special)/r.population*1e5,
+    amb:ambTotal(r)/r.population*1e5,
     bed:r.avail_beds/r.population*1e5}));
   const keys=['er','amb','bed'];
   keys.forEach(k=>{
@@ -102,7 +103,7 @@ function compute(regions){
   rows.forEach(r=>r.v_gap=(r.v_er+r.v_amb+r.v_bed)/3);
   const P=rows.reduce((a,r)=>a+r.population,0);
   nat={er:rows.reduce((a,r)=>a+r.er_count,0)/P*1e5,
-       amb:rows.reduce((a,r)=>a+r.ambulance_general+r.ambulance_special,0)/P*1e5,
+       amb:rows.reduce((a,r)=>a+ambTotal(r),0)/P*1e5,
        bed:rows.reduce((a,r)=>a+r.avail_beds,0)/P*1e5};
 }
 function lerp(a,b,t){return a.map((x,i)=>Math.round(x+(b[i]-x)*t))}
@@ -153,7 +154,7 @@ function renderDetail(){
   <p class="hint">종합 격차 점수 ${fmt(d.v_gap,0)}점, 17개 시·도 중 ${rank}번째로 취약</p>
   <dl class="stats">
    <div class="stat"><dt>응급의료기관</dt><dd>${d.er_count}곳<small>인구 10만 명당 ${fmt(d.er)}곳</small>${cmp(d.er,nat.er)}</dd></div>
-   <div class="stat"><dt>구급차 (일반+특수)</dt><dd>${d.ambulance_general+d.ambulance_special}대<small>일반 ${d.ambulance_general} / 특수 ${d.ambulance_special}</small>${cmp(d.amb,nat.amb)}</dd></div>
+   <div class="stat"><dt>구급차</dt><dd>${ambTotal(d)}대<small>운영 주체별 합계</small>${cmp(d.amb,nat.amb)}</dd></div>
    <div class="stat"><dt>응급실 가용병상</dt><dd>${d.avail_beds}병상<small>인구 10만 명당 ${fmt(d.bed)}병상</small>${cmp(d.bed,nat.bed)}</dd></div>
   </dl>`;
 }
@@ -161,11 +162,11 @@ Object.entries(METRICS).forEach(([k,m])=>{
   const b=document.createElement('button');b.dataset.k=k;b.textContent=m.label;
   b.onclick=()=>{metric=k;render()};$('tabs').appendChild(b);
 });
-fetch('data/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   if(j.meta&&j.meta.sample)$('banner').innerHTML='<div class="banner">지금 보이는 수치는 <b>예시 데이터</b>예요. <code>fetch_data.py</code>를 실행하면 공공데이터포털의 실제 데이터로 바뀝니다.</div>';
   compute(j.regions);selected=null;render();
 }).catch(()=>{
-  $('tiles').innerHTML='<p class="err">data/data.json을 불러오지 못했어요. 파일을 직접 열지 말고 GitHub Pages나 <code>python -m http.server</code>로 실행해 주세요.</p>';
+  $('tiles').innerHTML='<p class="err">data.json을 불러오지 못했어요. 파일을 직접 열지 말고 GitHub Pages나 <code>python -m http.server</code>로 실행해 주세요.</p>';
 });
 </script>
 </body>
