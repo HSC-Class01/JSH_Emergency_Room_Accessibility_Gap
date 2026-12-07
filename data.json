@@ -1,145 +1,127 @@
 {
  "meta": {
-  "sample": true,
-  "note": "예시 데이터입니다. fetch_data.py로 실제 데이터를 불러오세요.",
-  "updated": "2026-11-30"
+  "sample": false,
+  "updated": "2026-12-07"
  },
  "regions": [
   {
    "name": "서울",
    "population": 9300000,
-   "er_count": 28,
-   "ambulance_general": 610,
-   "ambulance_special": 95,
-   "avail_beds": 210
+   "er_count": 75,
+   "ambulance_total": 785,
+   "avail_beds": 381
   },
   {
    "name": "부산",
    "population": 3300000,
-   "er_count": 17,
-   "ambulance_general": 260,
-   "ambulance_special": 40,
-   "avail_beds": 70
+   "er_count": 37,
+   "ambulance_total": 391,
+   "avail_beds": 260
   },
   {
    "name": "대구",
    "population": 2400000,
-   "er_count": 10,
-   "ambulance_general": 170,
-   "ambulance_special": 28,
-   "avail_beds": 40
+   "er_count": 25,
+   "ambulance_total": 282,
+   "avail_beds": 161
   },
   {
    "name": "인천",
    "population": 3000000,
-   "er_count": 13,
-   "ambulance_general": 230,
-   "ambulance_special": 32,
-   "avail_beds": 52
+   "er_count": 28,
+   "ambulance_total": 339,
+   "avail_beds": 195
   },
   {
    "name": "광주",
    "population": 1400000,
-   "er_count": 8,
-   "ambulance_general": 100,
-   "ambulance_special": 17,
-   "avail_beds": 26
+   "er_count": 0,
+   "ambulance_total": 219,
+   "avail_beds": 0
   },
   {
    "name": "대전",
    "population": 1400000,
-   "er_count": 7,
-   "ambulance_general": 95,
-   "ambulance_special": 15,
-   "avail_beds": 25
+   "er_count": 11,
+   "ambulance_total": 186,
+   "avail_beds": 76
   },
   {
    "name": "울산",
    "population": 1100000,
-   "er_count": 5,
-   "ambulance_general": 80,
-   "ambulance_special": 12,
-   "avail_beds": 14
+   "er_count": 13,
+   "ambulance_total": 119,
+   "avail_beds": 74
   },
   {
    "name": "세종",
    "population": 390000,
-   "er_count": 1,
-   "ambulance_general": 30,
-   "ambulance_special": 5,
-   "avail_beds": 3
+   "er_count": 2,
+   "ambulance_total": 43,
+   "avail_beds": 14
   },
   {
    "name": "경기",
    "population": 13700000,
-   "er_count": 40,
-   "ambulance_general": 1050,
-   "ambulance_special": 160,
-   "avail_beds": 260
+   "er_count": 96,
+   "ambulance_total": 1783,
+   "avail_beds": 764
   },
   {
    "name": "강원",
    "population": 1500000,
-   "er_count": 15,
-   "ambulance_general": 190,
-   "ambulance_special": 40,
-   "avail_beds": 22
+   "er_count": 23,
+   "ambulance_total": 698,
+   "avail_beds": 177
   },
   {
    "name": "충북",
    "population": 1600000,
-   "er_count": 11,
-   "ambulance_general": 160,
-   "ambulance_special": 34,
-   "avail_beds": 24
+   "er_count": 19,
+   "ambulance_total": 292,
+   "avail_beds": 153
   },
   {
    "name": "충남",
    "population": 2100000,
-   "er_count": 12,
-   "ambulance_general": 200,
-   "ambulance_special": 38,
-   "avail_beds": 30
+   "er_count": 20,
+   "ambulance_total": 384,
+   "avail_beds": 164
   },
   {
    "name": "전북",
    "population": 1700000,
-   "er_count": 12,
-   "ambulance_general": 180,
-   "ambulance_special": 32,
-   "avail_beds": 28
+   "er_count": 21,
+   "ambulance_total": 334,
+   "avail_beds": 172
   },
   {
    "name": "전남",
    "population": 1800000,
-   "er_count": 17,
-   "ambulance_general": 240,
-   "ambulance_special": 46,
-   "avail_beds": 26
+   "er_count": 0,
+   "ambulance_total": 414,
+   "avail_beds": 0
   },
   {
    "name": "경북",
    "population": 2600000,
-   "er_count": 22,
-   "ambulance_general": 330,
-   "ambulance_special": 60,
-   "avail_beds": 35
+   "er_count": 35,
+   "ambulance_total": 514,
+   "avail_beds": 227
   },
   {
    "name": "경남",
    "population": 3300000,
-   "er_count": 19,
-   "ambulance_general": 330,
-   "ambulance_special": 58,
-   "avail_beds": 48
+   "er_count": 48,
+   "ambulance_total": 584,
+   "avail_beds": 292
   },
   {
    "name": "제주",
    "population": 670000,
-   "er_count": 5,
-   "ambulance_general": 70,
-   "ambulance_special": 14,
-   "avail_beds": 9
+   "er_count": 6,
+   "ambulance_total": 92,
+   "avail_beds": 44
   }
  ]
 }
