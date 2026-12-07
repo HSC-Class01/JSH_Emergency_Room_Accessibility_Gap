@@ -9,119 +9,119 @@
    "population": 9300000,
    "er_count": 75,
    "ambulance_total": 785,
-   "avail_beds": 381
+   "avail_beds": 374
   },
   {
    "name": "부산",
    "population": 3300000,
    "er_count": 37,
    "ambulance_total": 391,
-   "avail_beds": 260
+   "avail_beds": 249
   },
   {
    "name": "대구",
    "population": 2400000,
    "er_count": 25,
    "ambulance_total": 282,
-   "avail_beds": 161
+   "avail_beds": 153
   },
   {
    "name": "인천",
    "population": 3000000,
    "er_count": 28,
    "ambulance_total": 339,
-   "avail_beds": 195
+   "avail_beds": 187
   },
   {
    "name": "광주",
    "population": 1400000,
-   "er_count": 0,
+   "er_count": 24,
    "ambulance_total": 219,
-   "avail_beds": 0
+   "avail_beds": 197
   },
   {
    "name": "대전",
    "population": 1400000,
    "er_count": 11,
    "ambulance_total": 186,
-   "avail_beds": 76
+   "avail_beds": 72
   },
   {
    "name": "울산",
    "population": 1100000,
    "er_count": 13,
    "ambulance_total": 119,
-   "avail_beds": 74
+   "avail_beds": 68
   },
   {
    "name": "세종",
    "population": 390000,
    "er_count": 2,
    "ambulance_total": 43,
-   "avail_beds": 14
+   "avail_beds": 16
   },
   {
    "name": "경기",
    "population": 13700000,
    "er_count": 96,
    "ambulance_total": 1783,
-   "avail_beds": 764
+   "avail_beds": 742
   },
   {
    "name": "강원",
    "population": 1500000,
    "er_count": 23,
    "ambulance_total": 698,
-   "avail_beds": 177
+   "avail_beds": 173
   },
   {
    "name": "충북",
    "population": 1600000,
    "er_count": 19,
    "ambulance_total": 292,
-   "avail_beds": 153
+   "avail_beds": 147
   },
   {
    "name": "충남",
    "population": 2100000,
    "er_count": 20,
    "ambulance_total": 384,
-   "avail_beds": 164
+   "avail_beds": 162
   },
   {
    "name": "전북",
    "population": 1700000,
    "er_count": 21,
    "ambulance_total": 334,
-   "avail_beds": 172
+   "avail_beds": 174
   },
   {
    "name": "전남",
    "population": 1800000,
-   "er_count": 0,
+   "er_count": 46,
    "ambulance_total": 414,
-   "avail_beds": 0
+   "avail_beds": 265
   },
   {
    "name": "경북",
    "population": 2600000,
    "er_count": 35,
    "ambulance_total": 514,
-   "avail_beds": 227
+   "avail_beds": 219
   },
   {
    "name": "경남",
    "population": 3300000,
    "er_count": 48,
    "ambulance_total": 584,
-   "avail_beds": 292
+   "avail_beds": 284
   },
   {
    "name": "제주",
    "population": 670000,
    "er_count": 6,
    "ambulance_total": 92,
-   "avail_beds": 44
+   "avail_beds": 43
   }
  ]
 }
